@@ -231,9 +231,9 @@ a, button, input { touch-action: manipulation; }
   .menu-btn { margin-left: auto; }
   .hero { padding-bottom: 92vw; }
   .ridge, .ridge-back { height: 100vw; }
-  .leaves { height: 108vw; }
+  .leaves { height: 100vw; }
   .leaf { width: calc(var(--s) * .75); height: var(--s); }
-  .leaf:nth-child(-n+2) { display: none; }
+  .leaf:nth-child(-n+3) { display: none; }
   .hero-copy { padding-bottom: 12px; }
   .about-img { aspect-ratio: 4 / 3; }
   .compare { aspect-ratio: 4 / 5; }
@@ -266,8 +266,9 @@ a, button, input { touch-action: manipulation; }
   /* Reveals: script.js adds .rv, then .in when the element enters view */
   .rv.rv { transition: opacity .7s var(--ease), translate .8s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
   .rv:not(.in) { opacity: 0; translate: 0 32px; }
-  .rv-words .w > span { transform-origin: 0 100%; transition: translate .8s var(--ease), rotate .8s var(--ease); transition-delay: calc(var(--i) * 45ms); }
-  .rv-words:not(.in) .w > span { translate: 0 115%; rotate: 4deg; }
+  .rv-head { overflow: hidden; padding-bottom: .16em; margin-bottom: -.16em; }
+  .rv-head > span { display: block; text-wrap: balance; transform-origin: 0 100%; transition: translate .9s var(--ease), rotate .9s var(--ease); }
+  .rv-head:not(.in) > span { translate: 0 105%; rotate: 1.5deg; }
   .rv-photo img { transition: translate 1.05s var(--ease), scale 1.05s var(--ease); transition-delay: calc(var(--i, 0) * 110ms); }
   .rv-photo:not(.in) img { translate: 0 86%; scale: 1.2; }
   .rv-photo.done img { transition: scale .6s var(--ease); transition-delay: 0s; }
@@ -283,9 +284,9 @@ a, button, input { touch-action: manipulation; }
   .steps-anim:not(.in) :is(h3, p) { opacity: 0; translate: 0 18px; }
 
   /* Phone number: digits rise one after another */
-  .contact-phone .ch { display: inline-block; transition: translate .7s var(--ease), opacity .4s; transition-delay: calc(var(--i) * 38ms); }
+  .contact-phone .ch { display: inline-block; transition: translate .7s var(--ease), opacity .4s; transition-delay: calc(var(--i) * 130ms); }
   .contact-phone.rv-chars:not(.in) .ch { translate: 0 .55em; opacity: 0; }
-  .contact-phone:hover .ch { animation: hop .5s var(--ease) calc(var(--i) * 25ms); }
+  .contact-phone:hover .ch { animation: hop .5s var(--ease) calc(var(--i) * 70ms); }
   @keyframes hop { 40% { translate: 0 -.1em; } }
 
   /* Feedback */
@@ -328,12 +329,10 @@ a, button, input { touch-action: manipulation; }
     @keyframes hill-drift { to { transform: translateY(-9%); } }
     @keyframes photo-drift { to { transform: translateY(7%) scale(1.04); } }
     @keyframes leaf-fall { to { transform: translate(calc(-6vw - var(--i) * 1.5vw), calc(34vh + var(--i) * 5vh)) rotate(calc(160deg + var(--i) * 40deg)); } }
-    @keyframes frame-drift { from { transform: translateY(-4.5%) scale(1.1); } to { transform: translateY(4.5%) scale(1.1); } }
     @keyframes lift { to { box-shadow: 0 6px 24px rgb(16 36 31 / .12); } }
     .ridge-back { animation: hill-up 1.5s var(--ease) backwards, hill-drift linear both; animation-timeline: auto, scroll(); animation-range: normal, 0 100vh; }
     .ridge img { animation: settle 1.9s var(--ease) backwards, photo-drift linear both; animation-timeline: auto, scroll(); animation-range: normal, 0 100vh; }
     .leaf { animation: leaf-fall linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
-    .frame img { animation: frame-drift linear both; animation-timeline: view(); }
     .header { animation: lift linear both; animation-timeline: scroll(); animation-range: 40px 160px; }
   }
 }

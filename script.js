@@ -97,17 +97,11 @@ box.addEventListener('keydown', (e) => {
 
 /* Scroll reveals. Skipped for reduced motion; without this script all content simply shows. */
 if (!calm.matches && 'IntersectionObserver' in window) {
-  const splitWords = (el) => {
-    const words = el.textContent.trim().split(/\s+/);
-    el.replaceChildren(...words.flatMap((word, i) => {
-      const outer = document.createElement('span');
-      const inner = document.createElement('span');
-      outer.className = 'w';
-      inner.textContent = word;
-      inner.style.setProperty('--i', i);
-      outer.append(inner);
-      return i ? [' ', outer] : [outer];
-    }));
+  /* One moving layer per heading keeps slower phones smooth */
+  const mask = (el) => {
+    const inner = document.createElement('span');
+    inner.append(...el.childNodes);
+    el.append(inner);
   };
 
   const countUp = (dd) => {
@@ -140,7 +134,7 @@ if (!calm.matches && 'IntersectionObserver' in window) {
     seen.observe(el);
   };
 
-  $$('main h2').forEach((h) => { splitWords(h); watch(h, 'rv-words'); });
+  $$('main h2').forEach((h) => { mask(h); watch(h, 'rv-head'); });
   [
     '.about-head > div > *', '.facts > div', '.service-grid article > :not(.tile)', '.why-copy li',
     '.why-copy > .btn', '.process-head p', '.ba-head p', '.compare', '.ba-foot > *', '.gallery-head p',
@@ -166,11 +160,10 @@ if (!calm.matches && 'IntersectionObserver' in window) {
 
   const phone = $('.contact-phone');
   phone.setAttribute('aria-label', phone.textContent);
-  phone.replaceChildren(...[...phone.textContent].map((c, i) => {
-    if (c === ' ') return '\u00a0';
+  phone.replaceChildren(...phone.textContent.split(/(?= )|(?=-)/).map((part, i) => {
     const s = document.createElement('span');
     s.className = 'ch';
-    s.textContent = c;
+    s.textContent = part.replace(' ', ' ');
     s.style.setProperty('--i', i);
     s.setAttribute('aria-hidden', 'true');
     return s;
