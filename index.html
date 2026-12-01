@@ -14,7 +14,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Libre+Caslon+Condensed:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=National+Park:wght@600..800&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,6 +29,7 @@
     <clipPath id="tile" clipPathUnits="objectBoundingBox"><path d="M0 .1C.15 .04 .28 .08 .42 .04C.58 0 .66 0 .76 .04C.86 .07 .93 .05 1 .07V1H0Z"/></clipPath>
     <clipPath id="tile-b" clipPathUnits="objectBoundingBox"><path d="M0 .04C.12 0 .24 .01 .36 .05C.52 .09 .66 .04 .78 .06C.88 .07 .95 .1 1 .1V1H0Z"/></clipPath>
     <clipPath id="band" clipPathUnits="objectBoundingBox"><path d="M0 .12C.12 .05 .22 .1 .34 .06C.46 0 .56 .01 .66 .06C.78 .11 .88 .04 1 .08V1H0Z"/></clipPath>
+    <symbol id="i-leaf" viewBox="0 0 24 32"><path d="M12 0C4 8 2 18 7 26l4-5-.3 11h2.2L13 21l4 5c5-8 3-18-5-26z"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -65,11 +66,19 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap hero-copy">
-        <h1>Yards that belong in the Hill Country</h1>
+        <h1><span class="w"><span style="--i:0">Yards</span></span> <span class="w"><span style="--i:1">that</span></span> <span class="w"><span style="--i:2">belong</span></span> <span class="w"><span style="--i:3">in</span></span> <span class="w"><span style="--i:4">the</span></span> <span class="w"><span style="--i:5">Hill</span></span> <span class="w"><span style="--i:6">Country</span></span></h1>
         <p>Stone patios and walls, healthy trees, and gardens that hold up through an Austin August. We design it, build it, and leave it clean.</p>
         <a class="btn btn-lg" href="tel:+15125550148"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call (512) 555-0148</a>
       </div>
       <div class="ridge-back" aria-hidden="true"></div>
+      <div class="leaves" aria-hidden="true">
+        <i style="--x:50%;--y:6%;--s:30px;--i:0" class="leaf leaf-a"><svg><use href="#i-leaf"/></svg></i>
+        <i style="--x:58%;--y:22%;--s:22px;--i:1" class="leaf leaf-b"><svg><use href="#i-leaf"/></svg></i>
+        <i style="--x:66%;--y:3%;--s:26px;--i:2" class="leaf leaf-c"><svg><use href="#i-leaf"/></svg></i>
+        <i style="--x:79%;--y:8%;--s:34px;--i:3" class="leaf leaf-a"><svg><use href="#i-leaf"/></svg></i>
+        <i style="--x:89%;--y:20%;--s:20px;--i:4" class="leaf leaf-c"><svg><use href="#i-leaf"/></svg></i>
+        <i style="--x:95%;--y:2%;--s:28px;--i:5" class="leaf leaf-b"><svg><use href="#i-leaf"/></svg></i>
+      </div>
       <div class="ridge">
         <picture>
           <source media="(max-width: 700px)" srcset="assets/images/hero-small.webp">
@@ -87,7 +96,7 @@
         </div>
       </div>
       <div class="wrap">
-        <img class="about-img" src="assets/images/terrace.webp" width="1600" height="760" loading="lazy" alt="Open terrace with wooden chairs under spreading trees and a clear blue sky">
+        <div class="frame about-frame"><img class="about-img" src="assets/images/terrace.webp" width="1600" height="760" loading="lazy" alt="Open terrace with wooden chairs under spreading trees and a clear blue sky"></div>
         <dl class="facts">
           <div><dt>services, one crew to call</dt><dd>3</dd></div>
           <div><dt>steps from first call to cleanup</dt><dd>4</dd></div>
@@ -102,17 +111,17 @@
         <h2>What we do</h2>
         <div class="service-grid">
           <article>
-            <img src="assets/images/hardscaping.webp" width="900" height="1100" loading="lazy" alt="Dry-stacked tan stone retaining wall beside a paved terrace">
+            <div class="tile"><img src="assets/images/hardscaping.webp" width="900" height="1100" loading="lazy" alt="Dry-stacked tan stone retaining wall beside a paved terrace"></div>
             <h3>Hardscaping</h3>
             <p>Patios, walkways, retaining walls, steps and fire pit seating, set on a proper base so they drain well and stay level.</p>
           </article>
           <article>
-            <img src="assets/images/tree-work.webp" width="900" height="1100" loading="lazy" alt="Roped climber in a helmet working high in a tree">
+            <div class="tile"><img src="assets/images/tree-work.webp" width="900" height="1100" loading="lazy" alt="Roped climber in a helmet working high in a tree"></div>
             <h3>Tree work</h3>
             <p>Pruning, removal, stump grinding and storm cleanup. We plan oak pruning around oak wilt season and paint every cut.</p>
           </article>
           <article>
-            <img src="assets/images/xeriscaping.webp" width="900" height="1100" loading="lazy" alt="Gravel path curving past cactus and agave beds">
+            <div class="tile"><img src="assets/images/xeriscaping.webp" width="900" height="1100" loading="lazy" alt="Gravel path curving past cactus and agave beds"></div>
             <h3>Xeriscaping</h3>
             <p>Native and adapted plants, gravel, boulders and drip irrigation, for a garden that needs far less water than a lawn.</p>
           </article>
@@ -131,7 +140,7 @@
           </ul>
           <a class="btn" href="tel:+15125550148"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call (512) 555-0148</a>
         </div>
-        <img src="assets/images/live-oak.webp" width="900" height="978" loading="lazy" alt="Tree worker on a ladder pruning a wide, twisting oak in morning light">
+        <div class="frame"><img src="assets/images/live-oak.webp" width="900" height="978" loading="lazy" alt="Tree worker on a ladder pruning a wide, twisting oak in morning light"></div>
       </div>
     </section>
 
